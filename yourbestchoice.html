@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Best Choice Jersey | Premium Store</title>
+    
+    <script>
+        !function(f,b,e,v,n,t,s)
+        {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+        n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+        if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+        n.queue=[];t=b.createElement(e);t.async=!0;
+        t.src=v;s=b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t,s)}(window, document,'script',
+        'https://connect.facebook.net/en_US/fbevents.js');
+        
+        fbq('init', '997220553209031'); // আপনার আসল পিক্সেল আইডি স্থায়ীভাবে যুক্ত করা হয়েছে
+        fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=997220553209031&ev=PageView&noscript=1"/></noscript>
+    
+    <style>
+        :root {
+            --dark-bg: #0f172a;
+            --card-bg: #1e293b;
+            --neon-cyan: #06b6d4;
+            --neon-green: #10b981;
+            --neon-bKash: #d10056;
+            --neon-red: #ef4444;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+        
+        body { font-family: 'Segoe UI', Roboto, sans-serif; background-color: var(--dark-bg); color: var(--text-main); margin: 0; padding: 0; box-sizing: border-box; padding-bottom: 90px; }
+        .notification-bar { background: linear-gradient(90deg, #b91c1c, #ef4444); color: white; text-align: center; padding: 8px 10px; font-size: 12px; font-weight: bold; }
+        .navbar { background: #020617; display: flex; align-items: center; justify-content: space-between; padding: 15px 20px; border-bottom: 1px solid rgba(6, 182, 212, 0.2); }
+        .nav-logo { font-size: 18px; font-weight: bold; text-transform: uppercase; color: #fff; text-shadow: 0 0 8px var(--neon-cyan); }
+        .menu-icon { font-size: 24px; cursor: pointer; color: var(--neon-cyan); background: none; border: none; }
+        
+        /* সাইড মেনু ড্রয়ার */
+        .sidebar { position: fixed; top: 0; right: -250px; width: 250px; height: 100%; background: #020617; box-shadow: -5px 0 15px rgba(0,0,0,0.5); transition: 0.3s ease; z-index: 9999; padding: 20px; box-sizing: border-box; }
+        .sidebar.active { right: 0; }
+        .sidebar-close { text-align: left; background: none; border: none; color: var(--neon-red); font-size: 18px; cursor: pointer; margin-bottom: 30px; }
+        .sidebar-links { list-style: none; padding: 0; margin: 0; }
+        .sidebar-links li { margin-bottom: 20px; }
+        .sidebar-links a { color: var(--text-main); text-decoration: none; font-size: 15px; cursor: pointer; display: block; }
+        .sidebar-links a:hover { color: var(--neon-cyan); }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 15px; }
+        .section-title { text-align: left; font-size: 18px; text-transform: uppercase; margin: 20px 0; color: #fff; border-left: 4px solid var(--neon-cyan); padding-left: 10px; }
+
+        /* গ্রিড ও প্রডাক্ট কার্ড */
+        .product-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+        .card { background: var(--card-bg); border-radius: 10px; border: 1px solid rgba(255,255,255,0.05); overflow: hidden; position: relative; display: flex; flex-direction: column; justify-content: space-between; padding: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+        .card.out-of-stock { opacity: 0.6; }
+        .jersey-img { width: 100%; height: 130px; object-fit: cover; border-radius: 6px; margin-bottom: 8px; background: #0f172a; }
+        .badge { position: absolute; top: 16px; left: 16px; background: linear-gradient(90deg, #ef4444, #b91c1c); color: white; padding: 2px 6px; font-size: 9px; font-weight: bold; border-radius: 4px; z-index: 2; }
+        .card h3 { font-size: 13px; margin: 0 0 6px 0; text-align: left; color: #fff; height: 36px; overflow: hidden; line-height: 1.3; }
+        .price-box { text-align: left; margin-bottom: 10px; }
+        .current-price { font-size: 15px; font-weight: bold; color: var(--neon-green); }
+
+        /* বাটন গ্রুপ */
+        .card-buttons { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+        .order-btn { background: linear-gradient(90deg, #06b6d4 0%, #0891b2 100%); color: white; border: none; padding: 8px; width: 100%; font-weight: bold; border-radius: 6px; cursor: pointer; font-size: 11px; text-transform: uppercase; }
+        .cart-btn { background: #0f172a; color: var(--neon-cyan); border: 1px solid rgba(6, 182, 212, 0.4); padding: 7px; width: 100%; font-weight: bold; border-radius: 6px; cursor: pointer; font-size: 11px; text-transform: uppercase; }
+        .stockout-btn { background: #334155; color: #94a3b8; border: none; padding: 8px; width: 100%; font-weight: bold; border-radius: 6px; font-size: 11px; text-transform: uppercase; text-align: center; cursor: not-allowed; }
+
+        /* ফ্লোটিং কার্ট বার */
+        .floating-cart-bar { display: none; position: fixed; bottom: 0; left: 0; width: 100%; background: linear-gradient(90deg, #0891b2, #06b6d4); color: black; padding: 15px 20px; box-sizing: border-box; justify-content: space-between; align-items: center; z-index: 999; font-weight: bold; box-shadow: 0 -4px 15px rgba(6, 182, 212, 0.4); cursor: pointer; border-radius: 12px 12px 0 0; }
+        .cart-checkout-btn { background: #020617; color: white; border: none; padding: 8px 16px; border-radius: 6px; font-size: 12px; text-transform: uppercase; }
+
+        /* মডাল জেনারেল স্টাইল */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(2, 6, 23, 0.9); backdrop-filter: blur(4px); justify-content: center; align-items: center; z-index: 9999; padding: 15px; box-sizing: border-box; }
+        .modal-content { background: var(--card-bg); border: 1px solid rgba(6, 182, 212, 0.3); padding: 20px; border-radius: 12px; width: 100%; max-width: 400px; text-align: left; position: relative; max-height: 90vh; overflow-y: auto; }
+        .close-btn { position: absolute; top: 10px; right: 15px; font-size: 24px; cursor: pointer; color: var(--text-muted); }
+        .modal h2 { margin-top: 0; font-size: 18px; color: #fff; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px; }
+        
+        .form-group { margin-bottom: 12px; }
+        .form-group label { display: block; margin-bottom: 4px; font-weight: 600; font-size: 12px; color: var(--text-muted); text-transform: uppercase; margin-top: 8px; }
+        .form-group input, .form-group textarea { width: 100%; padding: 10px; background: #0f172a; border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; color: white; box-sizing: border-box; font-size: 13px; }
+        
+        .size-options, .payment-options { display: flex; gap: 8px; margin-top: 5px; }
+        .size-btn, .pay-btn { flex: 1; border: 1px solid rgba(255,255,255,0.1); background: #0f172a; color: white; padding: 10px 5px; cursor: pointer; border-radius: 6px; font-weight: bold; font-size: 12px; text-align: center; }
+        .size-btn.active { background: var(--neon-cyan); color: black; border-color: var(--neon-cyan); }
+        .pay-btn.active { background: var(--neon-green); color: white; border-color: var(--neon-green); }
+        .pay-btn.bKash.active { background: var(--neon-bKash); color: white; border-color: var(--neon-bKash); }
+        
+        /* ব্রেকডাউন বক্স */
+        .cart-summary-box { background: #0f172a; padding: 12px; border-radius: 6px; margin-bottom: 15px; font-size: 13px; border-left: 3px solid var(--neon-cyan); }
+        .price-line { display: flex; justify-content: space-between; margin-top: 5px; color: var(--text-muted); }
+        .price-line.total-line { color: #fff; font-weight: bold; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 5px; margin-top: 8px; font-size: 14px; }
+        
+        .confirm-btn { background: linear-gradient(90deg, #10b981 0%, #059669 100%); color: white; border: none; padding: 12px; width: 100%; font-size: 15px; font-weight: bold; border-radius: 6px; cursor: pointer; margin-top: 10px; text-transform: uppercase; }
+
+        /* লাইভ হোয়াটসঅ্যাপ কাস্টমার সাপোর্ট চ্যাট */
+        .whatsapp-chat-btn { position: fixed; bottom: 80px; right: 20px; background: #25d366; color: white; border: none; width: 50px; height: 50px; border-radius: 50%; box-shadow: 0 4px 12px rgba(0,0,0,0.3); cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 998; }
+        .whatsapp-chat-btn svg { width: 26px; height: 26px; fill: white; }
+
+        /* কাস্টমার রিভিউ সেকশন */
+        .reviews-section { background: var(--card-bg); margin-top: 30px; padding: 20px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05); text-align: left; }
+        .review-card { border-bottom: 1px solid rgba(255,255,255,0.05); padding: 12px 0; }
+        .reviewer-meta { display: flex; align-items: center; justify-content: space-between; }
+        .reviewer-name { font-weight: bold; color: #fff; font-size: 13px; }
+        .customer-badge { background: rgba(6, 182, 212, 0.1); color: var(--neon-cyan); font-size: 10px; padding: 1px 8px; border-radius: 20px; border: 1px solid rgba(6, 182, 212, 0.3); }
+        .review-text { margin: 6px 0 0 0; color: var(--text-muted); font-size: 13px; }
+        
+        /* কাস্টমার ফিডব্যাক ইনপুট ফরম */
+        .review-form { margin-top: 25px; background: #0f172a; padding: 15px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.05); }
+        .review-form h3 { margin-top: 0; font-size: 14px; color: #fff; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .review-form input, .review-form textarea { width: 100%; padding: 11px; background: var(--card-bg); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; color: white; margin-bottom: 10px; box-sizing: border-box; font-size: 13px; }
+        .review-form button { background: var(--neon-cyan); color: black; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; text-transform: uppercase; font-size: 11px; }
+    </style>
+</head>
+<body>
+
+<div class="notification-bar">🔥 অফার: যেকোনো ৪টি জার্সি অর্ডার করলেই হোম ডেলিভারি একদম ফ্রি! 🔥</div>
+
+<nav class="navbar">
+    <div class="nav-logo">Your Best Choice</div>
+    <button class="menu-icon" onclick="toggleSidebar()">☰</button>
+</nav>
+
+<div class="sidebar" id="sidebarDrawer">
+    <button class="sidebar-close" onclick="toggleSidebar()">✕ বন্ধ করুন</button>
+    <ul class="sidebar-links">
+        <li><a onclick="toggleSidebar()">হোম পেজ</a></li>
+        <li><a onclick="openPolicyModal('return')">রিটার্ন পলিসি</a></li>
+        <li><a onclick="openPolicyModal('terms')">টার্মস অ্যান্ড কন্ডিশন</a></li>
+        <li><a onclick="openPolicyModal('privacy')">প্রাইভেসি পলিসি</a></li>
+        <li><a onclick="openLiveChat()">যোগাযোগ করুন</a></li>
+    </ul>
+</div>
+
+<div class="container">
+    <h2 class="section-title">Available Stocks</h2>
+    <div class="product-grid" id="productList">
+        <p style="color: var(--text-muted); grid-column: span 2;">জার্সি লোড হচ্ছে...</p>
+    </div>
+
+    <div class="reviews-section">
+        <h2 class="section-title">User Feedback</h2>
+        <div id="reviewList"></div>
+        
+        <div class="review-form">
+            <h3>আপনার কাস্টমার এক্সপেরিয়েন্স শেয়ার করুন</h3>
+            <input type="text" id="revName" placeholder="আপনার নাম লিখুন" required>
+            <textarea id="revComment" rows="3" placeholder="জার্সির ফিটিং ও ফেব্রিক কোয়ালিটি কেমন লেগেছে বলুন..." required></textarea>
+            <button onclick="submitCustomerReview()">রিভিউ পাবলিশ করুন</button>
+        </div>
+    </div>
+</div>
+
+<button class="whatsapp-chat-btn" onclick="openLiveChat()">
+    <svg viewBox="0 0 32 32"><path d="M16 2a13 13 0 0 0-11.27 19.46L3 29l7.76-2A13 13 0 1 0 16 2zm6.75 18.25c-.3.84-1.52 1.63-2.5 1.74-.67.08-1.55.14-4.52-1.1-3.79-1.57-6.19-5.44-6.38-5.69s-1.52-2-1.52-3.86a4 4 0 0 1 1.22-2.88c.2-.2.43-.25.58-.25s.3 0 .43.05c.14.05.33 0 .51.43c.2.48.69 1.68.75 1.8s.1.25 0 .48c-.1.23-.2.38-.36.56s-.3.33-.45.5c-.15.15-.3.32-.13.62a9.3 9.3 0 0 0 1.7 2.11a10.2 10.2 0 0 0 2.45 1.51c.3.15.48.13.66-.08c.18-.2.78-.91 1-1.22c.2-.3.43-.25.71-.15s1.8.84 2.11 1c.3.15.51.23.58.36c.07.1.07.69-.23 1.53z"/></svg>
+</button>
+
+<div class="floating-cart-bar" id="cartBar" onclick="openCartCheckoutModal()">
+    <span id="cartBarText">🛒 কার্টে ০ টি জার্সি আছে</span>
+    <button class="cart-checkout-btn">কার্ট চেকআউট ➔</button>
+</div>
+
+<div class="modal" id="sizeModal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeSizeModal()">&times;</span>
+        <h2>সাইজ নির্বাচন করুন</h2>
+        <p id="sizeModalProductName" style="font-weight: bold; color: var(--neon-cyan); font-size: 15px;"></p>
+        
+        <div class="form-group" style="margin-top: 15px;">
+            <label>সাইজ (Size):</label>
+            <div class="size-options">
+                <button class="size-btn" onclick="selectSize('M')">M</button>
+                <button class="size-btn active" onclick="selectSize('L')">L</button>
+                <button class="size-btn" onclick="selectSize('XL')">XL</button>
+                <button class="size-btn" onclick="selectSize('XXL')">XXL</button>
+            </div>
+        </div>
+        <button class="confirm-btn" onclick="addItemToCart()">কার্টে যুক্ত করুন</button>
+    </div>
+</div>
+
+<div class="modal" id="singleOrderModal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeSingleOrderModal()">&times;</span>
+        <h2>Secure Checkout</h2>
+        <p id="singleOrderProductName" style="font-weight: bold; color: var(--neon-cyan); font-size: 15px; margin-bottom: 12px;"></p>
+        
+        <div class="cart-summary-box">
+            <div class="price-line"><span>জার্সির মূল্য:</span><span id="singleSubtotal">0৳</span></div>
+            <div class="price-line"><span style="color: var(--neon-cyan);">ডেলিভারি চার্জ (সারা বাংলাদেশ):</span><span>130৳</span></div>
+            <div class="price-line total-line"><span>সর্বমোট মূল্য:</span><span id="singleTotal">0৳</span></div>
+        </div>
+
+        <div class="form-group">
+            <label>সাইজ সিলেক্ট করুন (Size):</label>
+            <div class="size-options">
+                <button class="size-btn" onclick="selectSize('M')">M</button>
+                <button class="size-btn active" onclick="selectSize('L')">L</button>
+                <button class="size-btn" onclick="selectSize('XL')">XL</button>
+                <button class="size-btn" onclick="selectSize('XXL')">XXL</button>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>পেমেন্ট মেথড (Payment Method):</label>
+            <div class="payment-options">
+                <button class="pay-btn active" id="btnCodSingle" onclick="selectPayment('Cash on Delivery')">ক্যাশ অন ডেলিভারি</button>
+                <button class="pay-btn bKash" id="btnBkashSingle" onclick="selectPayment('bKash Personal')">বিকাশ পার্সোনাল</button>
+            </div>
+            <p id="paymentNoteSingle" style="font-size: 11px; color: var(--neon-green); margin: 6px 0 0 0;">* পণ্য হাতে পেয়ে ডেলিভারি ম্যানের কাছে টাকা পরিশোধ করবেন।</p>
+        </div>
+
+        <div class="form-group">
+            <label>আপনার নাম:</label>
+            <input type="text" id="custNameSingle" placeholder="আপনার সম্পূর্ণ নাম" required>
+        </div>
+        <div class="form-group">
+            <label>মোবাইল নম্বর:</label>
+            <input type="tel" id="custPhoneSingle" placeholder="01XXXXXXXXX" required>
+        </div>
+        <div class="form-group">
+            <label>ডেলিভারি ঠিকানা:</label>
+            <textarea id="custAddressSingle" rows="2" placeholder="জেলা, থানা এবং সুনির্দিষ্ট এলাকা" required></textarea>
+        </div>
+        <button class="confirm-btn" id="confirmBtnSingle" onclick="submitSingleOrder()">অর্ডার নিশ্চিত করুন</button>
+    </div>
+</div>
+
+<div class="modal" id="cartCheckoutModal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeCartCheckoutModal()">&times;</span>
+        <h2>Cart Secure Checkout</h2>
+        
+        <div class="cart-summary-box" id="cartSummaryList"></div>
+        
+        <div class="form-group">
+            <label>পেমেন্ট মেথড:</label>
+            <div class="payment-options">
+                <button class="pay-btn active" id="btnCodCart" onclick="selectPayment('Cash on Delivery')">ক্যাশ অন ডেলিভারি</button>
+                <button class="pay-btn bKash" id="btnBkashCart" onclick="selectPayment('bKash Personal')">বিকাশ পার্সোনাল</button>
+            </div>
+            <p id="paymentNoteCart" style="font-size: 11px; color: var(--neon-green); margin: 6px 0 0 0;">* পণ্য হাতে পেয়ে টাকা পরিশোধ করবেন।</p>
+        </div>
+
+        <div class="form-group">
+            <label>আপনার নাম:</label>
+            <input type="text" id="custNameCart" placeholder="আপনার সম্পূর্ণ নাম" required>
+        </div>
+        <div class="form-group">
+            <label>মোবাইল নম্বর:</label>
+            <input type="tel" id="custPhoneCart" placeholder="01XXXXXXXXX" required>
+        </div>
+        <div class="form-group">
+            <label>ডেলিভারি ঠিকানা:</label>
+            <textarea id="custAddressCart" rows="2" placeholder="জেলা, থানা এবং সুনির্দিষ্ট এলাকা" required></textarea>
+        </div>
+        <button class="confirm-btn" id="confirmBtnCart" onclick="submitCartOrder()">অর্ডার নিশ্চিত করুন</button>
+    </div>
+</div>
+
+<div class="modal" id="policyModal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closePolicyModal()">&times;</span>
+        <h2 id="policyTitle">Policy</h2>
+        <p id="policyBody" style="font-size: 14px; color: var(--text-muted); line-height: 1.6; background: #0f172a; padding: 15px; border-radius: 8px; border-left: 3px solid var(--neon-cyan);"></p>
+    </div>
+</div>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-app.js";
+    import { getDatabase, ref, onValue, push } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCrubteViBxUbmF40MCc0_4pulrAPy9Y6Q",
+      databaseURL: "https://sports-live-match-default-rtdb.firebaseio.com",
+      projectId: "sports-live-match"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    let cart = [];
+    let tempProduct = null;
+    let tempPrice = null;
+    let selectedJerseySize = 'L';
+    let selectedPaymentMethod = 'Cash on Delivery';
+    const deliveryCharge = 130; 
+
+    const myWhatsAppNumber = "8801560051535"; 
+
+    window.toggleSidebar = () => { document.getElementById('sidebarDrawer').classList.toggle('active'); };
+    window.openLiveChat = () => { window.open(`https://wa.me/${myWhatsAppNumber}?text=${encodeURIComponent('হ্যালো! আমি Your Best Choice Jersey থেকে জার্সি কিনতে কিছু তথ্য জানতে চাই।')}`, '_blank'); };
+
+    // প্রডাক্ট লোড
+    onValue(ref(db, 'products'), (snapshot) => {
+        const productList = document.getElementById('productList');
+        productList.innerHTML = '';
+        if(snapshot.exists()){
+            snapshot.forEach((childSnapshot) => {
+                const p = childSnapshot.val();
+                const isOutOfStock = p.status === 'out_of_stock';
+                
+                let buttonMarkup = `
+                    <div class="card-buttons">
+                        <button class="order-btn" onclick="openSingleOrderModal('${p.name}', '${p.price}')">Order Now</button>
+                        <button class="cart-btn" onclick="openSizeModal('${p.name}', '${p.price}')">Add To Cart</button>
+                    </div>`;
+                
+                if(isOutOfStock) { buttonMarkup = `<button class="stockout-btn">Stock Out</button>`; }
+
+                productList.innerHTML += `
+                    <div class="card ${isOutOfStock ? 'out-of-stock' : ''}">
+                        <div class="badge">${isOutOfStock ? 'OUT' : 'SAVE 200৳'}</div>
+                        <img src="${p.imageUrl}" class="jersey-img" onerror="this.src='https://via.placeholder.com/150'">
+                        <h3>${p.name}</h3>
+                        <div class="price-box"><span class="current-price">${p.price}৳</span></div>
+                        ${buttonMarkup}
+                    </div>`;
+            });
+        }
+    });
+
+    window.selectSize = (size) => {
+        selectedJerseySize = size;
+        document.querySelectorAll('.size-btn').forEach(btn => btn.classList.remove('active'));
+        event.target.classList.add('active');
+    };
+
+    window.selectPayment = (method) => {
+        selectedPaymentMethod = method;
+        const btnCodSingle = document.getElementById('btnCodSingle'); const btnBkashSingle = document.getElementById('btnBkashSingle'); const noteSingle = document.getElementById('paymentNoteSingle');
+        const btnCodCart = document.getElementById('btnCodCart'); const btnBkashCart = document.getElementById('btnBkashCart'); const noteCart = document.getElementById('paymentNoteCart');
+        btnCodSingle.classList.remove('active'); btnBkashSingle.classList.remove('active'); btnCodCart.classList.remove('active'); btnBkashCart.classList.remove('active');
+
+        if(method === 'Cash on Delivery') {
+            btnCodSingle.classList.add('active'); btnCodCart.classList.add('active');
+            noteSingle.style.color = noteCart.style.color = 'var(--neon-green)';
+            noteSingle.innerText = noteCart.innerText = '* পণ্য হাতে পেয়ে ডেলিভারি ম্যানের কাছে টাকা পরিশোধ করবেন।';
+        } else {
+            btnBkashSingle.classList.add('active'); btnBkashCart.classList.add('active');
+            noteSingle.style.color = noteCart.style.color = 'var(--neon-bKash)';
+            noteSingle.innerText = noteCart.innerText = `* আমাদের বিকাশ নম্বরে (${myWhatsAppNumber}) Send Money করে অর্ডার সম্পন্ন করুন।`;
+        }
+    };
+
+    // ---------------- [ ORDER NOW লজিক ] ----------------
+    window.openSingleOrderModal = (name, price) => {
+        tempProduct = name; tempPrice = Number(price);
+        document.getElementById('singleOrderProductName').innerText = name;
+        document.getElementById('singleSubtotal').innerText = tempPrice + "৳";
+        document.getElementById('singleTotal').innerText = (tempPrice + deliveryCharge) + "৳";
+        document.getElementById('singleOrderModal').style.display = 'flex';
+    };
+    window.closeSingleOrderModal = () => { document.getElementById('singleOrderModal').style.display = 'none'; };
+
+    window.submitSingleOrder = () => {
+        const name = document.getElementById('custNameSingle').value;
+        const phone = document.getElementById('custPhoneSingle').value;
+        const address = document.getElementById('custAddressSingle').value;
+        const confirmBtn = document.getElementById('confirmBtnSingle');
+
+        if(!name || !phone || !address) return alert("সব তথ্য পূরণ করুন!");
+        confirmBtn.innerText = "প্রসেস হচ্ছে..."; confirmBtn.disabled = true;
+
+        const finalTotal = tempPrice + deliveryCharge;
+
+        const orderData = {
+            productName: `${tempProduct} (${selectedJerseySize})`, price: finalTotal, size: selectedJerseySize, customerName: name, customerPhone: phone, customerAddress: address, paymentMethod: selectedPaymentMethod, status: "Pending", timestamp: new Date().toISOString()
+        };
+
+        push(ref(db, 'orders'), orderData).then(() => {
+            // ফেসবুক পিক্সেল ইভেন্ট ফায়ার
+            fbq('track', 'Purchase', { content_name: tempProduct, value: finalTotal, currency: 'BDT' });
+            
+            alert("ধন্যবাদ! আপনার অর্ডারটি সফলভাবে সম্পন্ন হয়েছে। আমাদের প্রতিনিধি শীঘ্রই আপনার সাথে ফোনে যোগাযোগ করবেন।");
+            
+            // ইনপুট ফর্ম রিসেট ও মডাল ক্লোজ
+            document.getElementById('custNameSingle').value = '';
+            document.getElementById('custPhoneSingle').value = '';
+            document.getElementById('custAddressSingle').value = '';
+            closeSingleOrderModal(); 
+            confirmBtn.innerText = "অর্ডার নিশ্চিত করুন"; 
+            confirmBtn.disabled = false;
+        }).catch(() => {
+            alert("নেটওয়ার্ক সমস্যার কারণে অর্ডার করা যায়নি। আবার চেষ্টা করুন।");
+            confirmBtn.innerText = "অর্ডার নিশ্চিত করুন"; confirmBtn.disabled = false;
+        });
+    };
+
+    // ---------------- [ ADD TO CART লজিক ] ----------------
+    window.openSizeModal = (name, price) => {
+        tempProduct = name; tempPrice = price;
+        document.getElementById('sizeModalProductName').innerText = name + " — " + price + "৳";
+        document.getElementById('sizeModal').style.display = 'flex';
+        fbq('track', 'AddToCart', { content_name: name, value: price, currency: 'BDT' });
+    };
+    window.closeSizeModal = () => { document.getElementById('sizeModal').style.display = 'none'; };
+
+    window.addItemToCart = () => {
+        cart.push({ name: tempProduct, price: Number(tempPrice), size: selectedJerseySize });
+        updateCartBar(); closeSizeModal();
+    };
+
+    function updateCartBar() {
+        const cartBar = document.getElementById('cartBar'); const text = document.getElementById('cartBarText');
+        if(cart.length > 0) {
+            let total = cart.reduce((sum, item) => sum + item.price, 0);
+            text.innerText = `🛒 কার্টে ${cart.length} টি জার্সি আছে (মোট: ${total + deliveryCharge}৳)`;
+            cartBar.style.display = 'flex';
+        } else { cartBar.style.display = 'none'; }
+    }
+
+    window.openCartCheckoutModal = () => { renderCartSummary(); document.getElementById('cartCheckoutModal').style.display = 'flex'; };
+    window.closeCartCheckoutModal = () => { document.getElementById('cartCheckoutModal').style.display = 'none'; };
+
+    window.renderCartSummary = () => {
+        const summary = document.getElementById('cartSummaryList');
+        summary.innerHTML = '<strong>নির্বাচিত জার্সিসমূহ (ভুল হলে ✕ চাপুন):</strong><br><br>';
+        let subtotal = 0;
+        
+        cart.forEach((item, i) => { 
+            subtotal += item.price; 
+            summary.innerHTML += `
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; background:#0f172a; padding:8px; border-radius:6px;">
+                    <span>${i+1}. ${item.name} [${item.size}] — ${item.price}৳</span>
+                    <button onclick="removeItemFromCart(${i})" style="background:none; border:none; color:var(--neon-red); font-weight:bold; cursor:pointer;">✕</button>
+                </div>`; 
+        });
+        
+        let finalTotal = subtotal + deliveryCharge;
+        summary.innerHTML += `
+            <div class="price-line" style="margin-top:12px;"><span>জার্সি সাবটোটাল:</span><span>${subtotal}৳</span></div>
+            <div class="price-line"><span>ডেলিভারি চার্জ:</span><span>${deliveryCharge}৳</span></div>
+            <div class="price-line total-line"><span>সর্বমোট মূল্য:</span><span>${finalTotal}৳</span></div>`;
+    };
+
+    window.removeItemFromCart = (index) => {
+        cart.splice(index, 1); updateCartBar();
+        if(cart.length === 0) { closeCartCheckoutModal(); } else { renderCartSummary(); }
+    };
+
+    window.submitCartOrder = () => {
+        const name = document.getElementById('custNameCart').value; 
+        const phone = document.getElementById('custPhoneCart').value; 
+        const address = document.getElementById('custAddressCart').value; 
+        const confirmBtn = document.getElementById('confirmBtnCart');
+        
+        if(!name || !phone || !address) return alert("সব তথ্য পূরণ করুন!");
+        confirmBtn.innerText = "প্রসেস হচ্ছে..."; confirmBtn.disabled = true;
+
+        let subtotal = cart.reduce((sum, item) => sum + item.price, 0);
+        let finalTotal = subtotal + deliveryCharge;
+        let compiledNames = cart.map(item => `${item.name} (${item.size})`).join(', ');
+
+        const orderData = {
+            productName: compiledNames, price: finalTotal, size: "Multi/Cart", customerName: name, customerPhone: phone, customerAddress: address, paymentMethod: selectedPaymentMethod, status: "Pending", timestamp: new Date().toISOString()
+        };
+
+        push(ref(db, 'orders'), orderData).then(() => {
+            fbq('track', 'Purchase', { content_name: compiledNames, value: finalTotal, currency: 'BDT' });
+            alert("ধন্যবাদ! আপনার কার্ট অর্ডারটি সফলভাবে সম্পন্ন হয়েছে। আমাদের প্রতিনিধি শীঘ্রই ফোনে আপনার সাথে যোগাযোগ করবেন।");
+            
+            // মেমরি ও ইনপুট ক্লিয়ার
+            cart = []; 
+            document.getElementById('custNameCart').value = '';
+            document.getElementById('custPhoneCart').value = '';
+            document.getElementById('custAddressCart').value = '';
+            updateCartBar(); 
+            closeCartCheckoutModal(); 
+            confirmBtn.innerText = "অর্ডার নিশ্চিত করুন"; 
+            confirmBtn.disabled = false;
+        }).catch(() => {
+            alert("অর্ডার সাবমিট করা যায়নি। নেটওয়ার্ক চেক করুন।");
+            confirmBtn.innerText = "অর্ডার নিশ্চিত করুন"; confirmBtn.disabled = false;
+        });
+    };
+
+    // ---------------- [ আইনি পলিসি ড্রয়ার লজিক ] ----------------
+    window.openPolicyModal = (type) => {
+        toggleSidebar(); const title = document.getElementById('policyTitle'); const body = document.getElementById('policyBody');
+        if(type === 'return') {
+            title.innerText = "রিটার্ন পলিসি"; body.innerText = "জার্সিতে কোনো ছেঁড়া/ফাটা থাকলে অথবা ভুল সাইজ ডেলিভারি হলে আপনি ৩ দিনের মধ্যে সম্পূর্ণ ফ্রিতে এক্সচেঞ্জ বা রিটার্ন করতে পারবেন। তবে জার্সিটি ট্রাই করার সময় এর প্রফেশনাল ট্যাগটি অক্ষত রাখতে হবে।";
+        } else if(type === 'terms') {
+            title.innerText = "টার্মস অ্যান্ড কন্ডিশন"; body.innerText = "অর্ডার করার পর আমাদের প্রতিনিধি ফোন করে আপনার ঠিকানা ভেরিফাই করবেন। ডেলিভারি ম্যানের সামনে প্রোডাক্ট দেখে, চেক করে টাকা পরিশোধ করবেন। কুরিয়ারে প্রোডাক্ট হ্যান্ডওভার করার পর অর্ডার ক্যানসেল করা যাবে না।";
+        } else if(type === 'privacy') {
+            title.innerText = "প্রাইভেসি পলিসি"; body.innerText = "আপনার নাম, মোবাইল নম্বর এবং ঠিকানা সম্পূর্ণ নিরাপদ। আমরা এই তথ্যগুলো শুধুমাত্র আপনার পার্সেলটি ক্যাশ অন ডেলিভারিতে কুরিয়ার করার জন্য ব্যবহার করি। কোনো থার্ড-পার্টির কাছে আপনার তথ্য শেয়ার করা হয় না।";
+        }
+        document.getElementById('policyModal').style.display = 'flex';
+    };
+    window.closePolicyModal = () => { document.getElementById('policyModal').style.display = 'none'; };
+
+    // ---------------- [ কমেন্ট ও রিভিউ সিস্টেম ] ----------------
+    const demoReviews = [
+        { name: "তানভীর আহমেদ", comment: "ফেব্রিক কোয়ালিটি এক কথায় অসাধারণ! প্লেয়ার এডিশনের প্রিমিয়াম ফিল পাওয়া যায়।" },
+        { name: "এম ডি রাইয়ান", comment: "সাইজ চার্ট দেখে L সাইজ নিয়েছিলাম, ফিটিং একদম নিখুঁত হয়েছে।" }
+    ];
+
+    onValue(ref(db, 'reviews'), (snapshot) => {
+        const reviewList = document.getElementById('reviewList'); reviewList.innerHTML = '';
+        demoReviews.forEach((r) => {
+            reviewList.innerHTML += `<div class="review-card"><div class="reviewer-meta"><span class="reviewer-name">✓ ${r.name}</span><span class="customer-badge">Customer</span></div><p class="review-text">${r.comment}</p></div>`;
+        });
+        if(snapshot.exists()) {
+            snapshot.forEach((childSnapshot) => {
+                const r = childSnapshot.val();
+                reviewList.innerHTML += `<div class="review-card"><div class="reviewer-meta"><span class="reviewer-name">✓ ${r.name}</span><span class="customer-badge">Customer</span></div><p class="review-text">${r.comment}</p></div>`;
+            });
+        }
+    });
+
+    window.submitCustomerReview = () => {
+        const name = document.getElementById('revName').value; const comment = document.getElementById('revComment').value;
+        if(!name || !comment) return alert("সব তথ্য পূরণ করুন!");
+        push(ref(db, 'reviews'), { name, comment }).then(() => {
+            alert("ধন্যবাদ মতামত দেওয়ার জন্য!"); document.getElementById('revName').value = ''; document.getElementById('revComment').value = '';
+        });
+    };
+</script>
+</body>
+</html>
+                    
